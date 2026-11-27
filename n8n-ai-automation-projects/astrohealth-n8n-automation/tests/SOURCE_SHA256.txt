@@ -1,0 +1,6 @@
+# sha256 of the n8n exports as received from the ASTROHEALTH repository (automation/workflows/)
+5a4adbe5347797cdaa806683fa12c6a69dc97b5d11af0a8562254967e910704d  01-health-alert-orchestrator.json
+c8cd1556757ffb1044d93ed0197eecb1b65d6cf2cb78c73714b4de709566cb39  02-ai-health-assistant.json
+1068845de7e848a7367dc1f3fb253ca936bd3603657eb6fee12912bff3ab75bd  03-incident-review.json
+8457b750f26d36e0593d4a88c309de5ab74b89927e2829623b40ccfd51e91c22  04-sync-monitoring.json
+74f3c28e3d597f5fb4b0eb67c05ce678c5cd99ffa483f0c5cbac3108ad60c674  05-smart-triage-escalation-watcher.json
