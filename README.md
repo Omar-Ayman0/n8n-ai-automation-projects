@@ -154,6 +154,9 @@ flowchart LR
 | 6 | Alexa Assistant V2           | Executive AI Assistant                                 | [alexa-assistant-v2](alexa-assistant-v2)                               | Tool-calling agent (Gmail, Calendar, SerpApi, Airtable)                                      | 17 integrated tools                                                           |
 | 7 | Supabase RAG AI Agent        | RAG Knowledge Base & AI Chatbot                        | [supabase-rag-ai-agent](supabase-rag-ai-agent)                         | RAG with a Supabase vector store, Drive-triggered ingestion                                  | Vector retrieval pipeline                                                     |
 | 8 | Multi-Agent Patterns         | Marketing Intelligence Multi-Agent System              | [multi-agent-patterns](multi-agent-patterns)                           | Supervisor agent with research and analyst sub-agents                                        | Multi-agent orchestration                                                     |
+| 9 | Intelligent Invoice Processing | Invoice Processing & Human-in-the-Loop Validation | [invoice-processing-system](invoice-processing-system) | Gemini extraction, JavaScript validation, human approval | DEPI training project · 10 offline checks |
+| 10 | Students Booking System V2 | Reliability engineering | [students-booking-system-v2](students-booking-system-v2) | `event_id`, ledger and lock-based duplicate protection in Apps Script | Development and demo version (not the client delivery) · 27 offline checks |
+| 11 | Certificate Automation System | Hybrid V2 | [certificate-automation-system](certificate-automation-system) | PDF certificate issuing with states `pending → sending → issued / delivery_unknown` | Prototype · 32 offline checks |
 
 ## Engineering Concepts
 
@@ -177,7 +180,9 @@ n8n · Google Gemini · OpenRouter · Supabase (vector store) · Telegram Bot AP
 .
 ├── README.md
 ├── LICENSE
-├── tests/                              # offline logic tests + manual test plan
+├── PROJECTS_INDEX.md
+├── README.ar.md                        # Arabic summary
+├── scripts/validate-repo.js            # repository checks
 ├── astrohealth-nasa-space-apps/        # flagship team project (5 workflows)
 │   ├── workflows/                      # five importable n8n exports
 │   ├── tests/                          # offline logic tests for the exports
@@ -186,6 +191,9 @@ n8n · Google Gemini · OpenRouter · Supabase (vector store) · Telegram Bot AP
 ├── order-tracking-workflow/
 ├── automated-HR-recruitment-assistant/
 ├── students-booking-system/
+├── students-booking-system-v2/
+├── certificate-automation-system/
+├── invoice-processing-system/
 ├── alexa-assistant-v2/
 ├── supabase-rag-ai-agent/
 └── multi-agent-patterns/
@@ -196,7 +204,15 @@ Each project folder contains a `README.md`, the importable workflow export (`wor
 
 ## Testing
 
-Offline logic tests of the Code nodes and workflow wiring (`node tests/run-code-node-tests.js`) and a manual end-to-end test plan are in [`tests/`](tests). The ASTROHEALTH project has its own suite (`node astrohealth-nasa-space-apps/tests/run-code-node-tests.js`, 64 checks) that runs the real Code-node source and validation expressions from its five exports. The offline tests use synthetic data and are not n8n executions; see [TEST_REPORT](tests/TEST_REPORT.md).
+All tests are offline logic tests that run the real Code-node source or engine logic with synthetic data. They are **not n8n executions**. No dependencies; Node 18+.
+
+| Command | Checks |
+|---|---|
+| `node scripts/validate-repo.js` | JSON exports, links, secrets scan |
+| `node astrohealth-nasa-space-apps/tests/run-code-node-tests.js` | 64 (ASTROHEALTH, five workflows) |
+| `node certificate-automation-system/tests/run-code-node-tests.js` | 32 |
+| `node invoice-processing-system/tests/run-code-node-tests.js` | 10 |
+| `node students-booking-system-v2/tests/run-engine-tests.js` | 27 |
 
 ## Setup and Usage
 

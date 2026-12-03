@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 — ASTROHEALTH added
+
+- New flagship project `astrohealth-nasa-space-apps/` (NASA Space Apps 2026, team project; five n8n workflows, two Gemini agents, 64 offline checks). It is listed in the root README, `PROJECTS_INDEX.md` and `README.ar.md`.
+- Root README: removed links to a non-existent root `tests/` folder; the Testing section now lists each project test script; the project directory lists all eleven projects.
+
 ## 2026-11-20 — Portfolio v3: cleanup, hardening, checks
 
 **Repository**

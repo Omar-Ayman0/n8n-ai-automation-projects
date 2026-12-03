@@ -4,6 +4,7 @@ A complete navigation list for the portfolio repository.
 
 | Project | Primary area | Workflow export |
 |---|---|---|
+| [ASTROHEALTH — AI Automation Layer (NASA Space Apps, team project)](astrohealth-nasa-space-apps/README.md) | AI agents & healthcare operations | [`astrohealth-nasa-space-apps/workflows/`](astrohealth-nasa-space-apps/workflows) (5 exports) |
 | [Intelligent Invoice Processing & Human-in-the-Loop Validation](invoice-processing-system/README.md) | Document processing | [`invoice-processing-system/workflow.json`](invoice-processing-system/workflow.json) |
 | [AI Recruitment Assistant](automated-HR-recruitment-assistant/README.md) | AI agents & business automation | [`automated-HR-recruitment-assistant/workflow.json`](automated-HR-recruitment-assistant/workflow.json) |
 | [Supabase RAG AI Agent](supabase-rag-ai-agent/README.md) | RAG & knowledge retrieval | [`supabase-rag-ai-agent/workflow.json`](supabase-rag-ai-agent/workflow.json) |
