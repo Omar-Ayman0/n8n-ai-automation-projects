@@ -1,362 +1,219 @@
-<div align="center">
+# Omar Ayman Fathi — AI Automation Engineering Portfolio
 
-<img src="assets/portfolio-hero.svg" alt="Omar Ayman — AI Automation Engineering Portfolio" width="100%">
+**AI Automation Engineer | n8n Workflow Automation | API Integrations**
 
-<br>
+A curated collection of n8n workflows covering AI agents, RAG, human-in-the-loop approvals, signed-webhook integrations and business-process automation. Each project folder contains the importable workflow export, an architecture diagram and documentation of the design, setup, limitations and status.
 
-<a href="https://github.com/Omar-Ayman0/n8n-ai-automation-projects/actions"><img src="https://img.shields.io/github/actions/workflow/status/Omar-Ayman0/n8n-ai-automation-projects/checks.yml?branch=main&style=for-the-badge&label=offline%20checks&logo=githubactions&logoColor=white" alt="Offline checks"></a>
-<img src="https://img.shields.io/badge/Platform-n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n">
-<img src="https://img.shields.io/badge/AI-Gemini%20%C2%B7%20RAG%20%C2%B7%20Agents-0F766E?style=for-the-badge" alt="AI">
-<img src="https://img.shields.io/badge/License-MIT-334155?style=for-the-badge" alt="MIT">
+[![n8n](https://img.shields.io/badge/n8n-workflow%20automation-EA4B71?style=flat-square)](#) [![AI Agents](https://img.shields.io/badge/AI-agents%20%26%20RAG-1F3A5F?style=flat-square)](#) [![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](#)
 
-<br>
+## About
 
-<a href="https://github.com/Omar-Ayman0"><img src="https://img.shields.io/badge/GitHub-Omar--Ayman0-111827?style=flat-square&logo=github" alt="GitHub"></a>
-<a href="https://www.linkedin.com/in/omar-ayman-2a2182390/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin" alt="LinkedIn"></a>
-<a href="README.ar.md"><img src="https://img.shields.io/badge/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%85%D9%84%D8%AE%D8%B5-475569?style=flat-square" alt="Arabic summary"></a>
+I am a Computer Science student at Kafr El-Sheikh University (Egypt) and an early-career AI Automation Engineer. I design n8n workflows, integrate REST APIs and business systems, and apply LLMs and AI agents to operational problems. I work as a freelance automation consultant and am an AI Automation trainee and team lead in the Digital Egypt Pioneers Initiative (DEPI).
 
-<br><br>
+**Open to:** junior AI automation and n8n developer roles, workflow automation and AI integration positions, technical internships, AI and automation scholarships, and freelance automation projects.
 
-**[Featured projects](#-featured-projects)** &nbsp;·&nbsp; **[More projects](#-more-projects)** &nbsp;·&nbsp; **[Toolkit](#-technical-toolkit)** &nbsp;·&nbsp; **[Quality checks](#-quality-checks)** &nbsp;·&nbsp; **[Contact](#-connect)**
+**What this repository shows:** hands-on workflow architecture, AI agent design with prompt-level safeguards **and code that verifies AI output**, human-in-the-loop decisions, webhook security, data-handling logic in JavaScript, and honest documentation of known limitations.
 
-</div>
+## Technical Skills
 
-<br>
+| Area                  | Demonstrated in this repository                                                                                                                                                             |
+|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Workflow automation   | n8n, schedule and webhook triggers, Google Sheets and Drive triggers, error-handling paths, retries, loops, idempotency keys, typed error responses                                         |
+| AI and LLMs           | AI Agent nodes, tool-calling agents, multi-agent (supervisor) design, structured output parsing, evidence verification of AI output, deterministic fallback, model fallback, Google Gemini, OpenRouter, prompt design |
+| RAG                   | Supabase vector store, embeddings, retrieval-as-tool, Drive-triggered ingestion                                                                                                             |
+| APIs and integrations | Telegram Bot API, Gmail, Google Sheets, Google Drive, Google Calendar, Microsoft Outlook, Airtable, SerpApi, WooCommerce webhooks, Google Apps Script web apps, HMAC signature verification, REST with header authentication |
+| Programming           | JavaScript (n8n Code nodes), regular expressions                                                                                                                                            |
 
-## ⚡ 30-second tour
+Further skills (such as Python) are listed on my CV and are not part of the workflows in this repository.
 
-| If you want to see… | Open |
-|---|---|
-| **Reliability thinking** (idempotency, ledger, partial-write repair) | [Students Booking V2](students-booking-system-v2/README.md) · [Certificate Automation](certificate-automation-system/README.md) |
-| **AI with guardrails** (LLM extraction + rules + human approval) | [Invoice Processing](invoice-processing-system/README.md) |
-| **Honest testing** (what was observed vs. what is still pending) | [V2 test report](students-booking-system-v2/docs/TEST_REPORT.md) · [V2 limitations](students-booking-system-v2/docs/LIMITATIONS.md) |
-| **Real client work** | [Students Booking V1](students-booking-system/README.md) |
+## Featured Projects
 
-<sub>Legend used across the repo: **client deployment** · **team project** · **training-track project (DEPI)** · **prototype**. Numbers marked *author-reported* are not measured by this repository.</sub>
+### 1. ASTROHEALTH — NASA Space Apps Challenge 2026 — Flagship Team Project
 
----
+> Built by a team for the NASA Space Apps Challenge. The engine, backend and dashboards are team work; **I was responsible for the AI Automation layer: all five n8n workflows and both Gemini agents**. See the [Team & Collaboration](astrohealth-nasa-space-apps/README.md#team--collaboration) section. It is not presented as individual work, and it is not affiliated with or endorsed by NASA.
 
-## 👋 About
-
-I’m **Omar Ayman Fathi**, a Computer Science student at **Kafr El-Sheikh University, Egypt**, focused on AI automation engineering and workflow development.
-
-I build automation systems that connect business applications, APIs, data sources, and AI models. My work explores how n8n can orchestrate reliable workflows—from event-driven integrations and document processing to AI agents, retrieval-augmented generation, and human-in-the-loop operations.
-
-This repository brings together independent work, educational projects, team collaborations, and engineering iterations. Each project is documented with its purpose, architecture, workflow evidence, implementation notes, and known limitations. Project context is stated explicitly so that team work, prototypes, demonstrations, and client deployments are not presented as the same thing.
-
-<div align="center">
-
-| **Workflow Automation** | **AI & Agent Systems** | **Integration Engineering** |
-|:---:|:---:|:---:|
-| Event-driven workflows, routing, retries, and operational handling | AI agents, structured outputs, RAG, and multi-agent patterns | REST APIs, webhooks, authentication, data stores, and messaging |
-
-</div>
-
-
-## 🧭 Contents
-
-- [Featured Projects](#-featured-projects)
-- [More Projects](#-more-projects)
-- [Technical Toolkit](#-technical-toolkit)
-- [Engineering Principles](#-engineering-principles)
-- [Quality Checks](#-quality-checks)
-- [Repository Structure](#-repository-structure)
-- [Connect](#-connect)
-
----
-
-# 🚀 Featured Projects
-
-Three projects are highlighted for the engineering concepts they demonstrate. Each case study has a setup guide, workflow export, limitations and an honest evidence table.
-
-
-## 1. Intelligent Invoice Processing & Human-in-the-Loop Validation
-
-<sub>DOCUMENT INTELLIGENCE · AI EXTRACTION · HUMAN REVIEW</sub>
-
-An n8n workflow that turns PDF invoices and images into structured, reviewable financial records. It combines PDF text extraction, OCR fallback, Google Gemini, deterministic JavaScript validation, and human approval before routing records to Google Sheets.
-
-**The engineering challenge**
-
-An LLM can return valid-looking JSON while still extracting an incorrect amount, missing a required field, or misreading a scanned invoice. This project separates AI extraction from deterministic validation and human review.
-
-**What the workflow does**
-
-1. Receives an invoice through an authenticated webhook.
-2. Detects the file type and extracts the PDF text layer when available.
-3. Falls back to OCR.space for images and low-text PDFs.
-4. Normalizes extracted text, including Arabic-Indic and Persian digits.
-5. Uses Gemini with structured output to extract invoice fields and line items.
-6. Applies business-rule validation for required fields, dates, arithmetic, source grounding, and extraction quality.
-7. Sends flagged records to a Gmail approval form; stores the final status and review outcome in Google Sheets.
-
-**Architecture**
+- **Business problem:** In a crew health-monitoring system, an LLM that invents a number or mixes up two astronauts is unacceptable, yet medical officers still need fast, readable explanations and reliable incident handling.
+- **Solution:** An n8n automation layer between a health-intelligence engine and a medical-officer dashboard. It validates engine events into incidents, answers doctor questions with an evidence-verified Gemini assistant, generates AI triage briefs, applies state-checked review decisions and drives escalation timers. Design principle: **the AI explains, it never decides, diagnoses or writes medical state.**
+- **Key features:** 5 workflows (46 functional nodes) and 2 Gemini agents; every AI output is checked by code before anyone sees it (evidence verified against the tool trace, astronaut isolation, identity echo, closed output schemas); deterministic fallback when the AI output is malformed; idempotency keys for safe retries; typed success and error responses; header-authenticated REST between n8n and the backend.
+- **Result:** 3rd place at our governorate's local NASA Space Apps event, and qualified for the Global round.
+- **Verification:** 64 offline logic checks that run the real Code-node source and validation expressions from the exports (not n8n executions; documented honestly in the case study).
+- **Technologies:** n8n, Google Gemini, Webhooks, REST (header auth), JavaScript. Platform context: Node.js/SQLite backend, Python engine, React dashboards (team work).
 
 ```mermaid
-flowchart TD
-    A["Authenticated invoice webhook"] --> B{"File type"}
-    B -- "Digital PDF" --> C["Extract PDF text"]
-    B -- "Scanned PDF / image" --> D["OCR.space"]
-    C --> E{"Enough text?"}
-    E -- "No" --> D
-    E -- "Yes" --> F["Normalize text and digits"]
-    D --> F
-    F --> G["Gemini structured extraction"]
-    G --> H["JavaScript validation rules"]
-    H --> I{"Needs human review?"}
-    I -- "Yes" --> J["Gmail Approve / Reject"]
-    I -- "No" --> K["Build ledger record"]
-    J --> K
-    K --> L["Google Sheets ledger"]
-    L --> M{"Final status"}
-    M -- "Approved" --> N["Approved records"]
-    M -- "Rejected" --> O["Rejected records"]
+flowchart LR
+    A["Engine event<br/>HEALTH_REVIEW_REQUIRED"] --> B["WF01<br/>validate + persist"]
+    B --> C["WF05<br/>Gemini triage brief<br/>+ escalation timers"]
+    D["Doctor question"] --> E["WF02<br/>Gemini agent<br/>evidence-verified"]
+    F["Review action"] --> G["WF03<br/>state-checked<br/>transition"]
+    C --> H["Brief saved<br/>or safe fallback"]
+    E --> I["Verified answer<br/>or safe error"]
 ```
 
-**Workflow evidence**
+[![ASTROHEALTH AI Health Assistant workflow canvas](astrohealth-nasa-space-apps/assets/workflows/wf02.png)](astrohealth-nasa-space-apps/assets/workflows/wf02.png)
 
-<div align="center">
-<img src="invoice-processing-system/assets/n8n-workflow-canvas.png" alt="Invoice processing n8n workflow canvas" width="100%">
-<br><sub>n8n workflow canvas — invoice intake, extraction, validation, and review path</sub>
-</div>
+[**Read the full case study →**](astrohealth-nasa-space-apps/README.md) · [Demo video](astrohealth-nasa-space-apps/assets/demo.mp4) · [Offline tests](astrohealth-nasa-space-apps/tests/run-code-node-tests.js)
 
-**Core stack:** n8n · Google Gemini · OCR.space · JavaScript · Gmail · Google Sheets
+* * *
 
-**Project context:** Developed in the Digital Egypt Pioneers Initiative (DEPI) AI Automation track. This is a portfolio prototype, not a deployed accounts-payable product.
+### 2. HSE Incident Weekly Analysis — Team Project
 
-[**Open the full case study →**](invoice-processing-system/README.md) · [Workflow JSON](invoice-processing-system/workflow.json)
+> Developed collaboratively by a team; see the [Team & Collaboration](hse-incident-weekly-analysis/README.md#team--collaboration) section. It is not presented as individual work.
 
----
-
-## 2. Students Booking System — V2 Reliability Upgrade
-
-<sub>RELIABILITY ENGINEERING · IDEMPOTENCY · CAPACITY MANAGEMENT</sub>
-
-A post-deployment engineering iteration of a student enrollment automation originally built for an educational center. V1 handled the original client workflow; V2 explores stronger booking consistency, duplicate protection, repairable writes, and operational visibility.
-
-**Important project distinction:** V2 is a later demonstration and reliability upgrade. It was **not** the version deployed to the original client.
-
-**What changed in V2**
-
-- Moves booking decisions into a Google Apps Script endpoint.
-- Uses `LockService` to serialize booking requests that use the same script deployment.
-- Tracks event processing and partial-write recovery in `_BookingLedger`.
-- Separates booking outcomes from notification outcomes.
-- Routes confirmed, waitlisted, duplicate, invalid, and operational-error cases.
-- Records Telegram notification status and operational alerts.
-
-**Architecture**
+- **Business problem:** HSE managers compile weekly incident summaries by hand from notification emails.
+- **Solution:** A scheduled n8n workflow reads a week of Outlook incident emails, has an AI agent extract severity, root causes and trends into a validated JSON schema, and emails an HTML report every Monday at 08:00 (Cairo time).
+- **Key features:** Gemini primary model with OpenRouter fallback; Outlook tools for the agent; structured output parser; HTML-escaped report; "no incidents" heartbeat email; dedicated error-alert path.
+- **Technologies:** n8n, Google Gemini, OpenRouter, Microsoft Outlook, Gmail, JavaScript.
 
 ```mermaid
-flowchart TD
-    A["Google Form"] --> B["Form Responses Sheet"]
-    B --> C["n8n: normalize and validate"]
-    C --> D{"Valid input?"}
-    D -- "No" --> X["Invalid input alert"]
-    D -- "Yes" --> E["Apps Script booking endpoint"]
-    E --> F["LockService + idempotency ledger"]
-    F --> G{"Booking result"}
-    G -- "Confirmed" --> H["Group + master sheets"]
-    G -- "Waitlisted" --> I["Waiting list"]
-    G -- "Duplicate" --> J["No new reservation"]
-    H --> K["n8n status routing"]
-    I --> K
-    J --> K
-    K --> L["Telegram + notification ledger"]
+flowchart LR
+    A["Schedule<br/>Mon 08:00"] --> B["Outlook<br/>last 7 days"] --> C["Clean and<br/>prepare"] --> D{"Any<br/>incidents?"}
+    D -- "No" --> E["No-incidents<br/>email"]
+    D -- "Yes" --> F["AI Agent<br/>structured output"] --> G["HTML report"] --> H["Gmail"]
 ```
 
-**Recorded demonstration**
+[![HSE workflow canvas](hse-incident-weekly-analysis/assets/n8n-workflow-canvas.png)](hse-incident-weekly-analysis/assets/n8n-workflow-canvas.png)
 
-The documented demo processed **50 synthetic registrations** in approximately **11 minutes 49 seconds**:
+[**Read the full case study →**](hse-incident-weekly-analysis/README.md) · [Sample report (demo data)](hse-incident-weekly-analysis/samples/README.md)
 
-| Observed result | Count |
-|---|---:|
-| Confirmed | 26 |
-| Waitlisted | 14 |
-| Duplicate | 10 |
-| **Total** | **50** |
+* * *
 
-The recorded run did not use the intended 10/8 capacity settings, so it should not be treated as proof of that specific capacity-threshold test. Simultaneous last-seat and injected-failure recovery tests are documented as pending independent verification.
+### 3. Order Tracking Workflow
 
-<div align="center">
-<img src="students-booking-system-v2/assets/screenshots/workflow-execution.png" alt="Students Booking V2 demo execution" width="100%">
-<br><sub>Recorded n8n execution — synthetic 50-registration demo</sub>
-</div>
-
-**Core stack:** n8n · Google Apps Script · Google Sheets · Telegram · JavaScript
-
-[**Open V2 case study →**](students-booking-system-v2/README.md) · [V1 vs V2 comparison](students-booking-system-v2/docs/V1_VS_V2.md) · [Test report](students-booking-system-v2/docs/TEST_REPORT.md)
-
-### Original V1 — Client Enrollment Automation
-
-The original version automated student registration, duplicate detection, group capacity checks, waiting lists, dynamic sheet routing, and staff notifications.
-
-<div align="center">
-<img src="students-booking-system/assets/students-booking-system.png" alt="Students Booking System V1 workflow" width="100%">
-<br><sub>Original V1 workflow canvas</sub>
-</div>
-
-The project documentation reports **500+ registrations** processed for an educational center serving approximately **500–600 students**. These figures are project-owner-reported, not independently measured by this repository.
-
-[**Open V1 case study →**](students-booking-system/README.md)
-
----
-
-## 3. Certificate Automation System — Hybrid V2
-
-<sub>DOCUMENT GENERATION · SAFE DELIVERY · RECOVERY WORKFLOWS</sub>
-
-An end-to-end certificate issuance workflow that validates course-completion requests, prevents duplicate issuance, generates PDF certificates from a Google Docs template, archives them in Drive, and emails them to trainees.
-
-The workflow also includes three operational lanes: nightly catch-up for unfinished requests, manual backfill for older certificates, and a weekly XLSX report.
-
-**Engineering highlights**
-
-- A Google Sheets ledger tracks each certificate through its lifecycle.
-- The workflow records `sending` before attempting email delivery.
-- Uncertain Gmail outcomes are marked `delivery_unknown` for manual verification rather than blindly retried.
-- Backfill regenerates older certificates without emailing them again.
-- A weekly report is generated and emailed to a manager.
-
-**Architecture**
+- **Business problem:** Small online stores need to send customers a tracking link without exposing their back office, and a public webhook must reject forged requests.
+- **Solution:** A WooCommerce webhook triggers an n8n workflow that verifies the HMAC signature, registers the order through a Google Apps Script web app and emails the customer a tracking URL.
+- **Key features:** raw-body HMAC verification, topic filtering, input sanitisation, explicit upstream result check, logged failure path with a 401 response.
+- **Technologies:** n8n, Webhooks, Crypto (HMAC), Google Apps Script, Google Sheets, Gmail.
+- **Context:** built in the DEPI AI Automation track and tested with Postman-simulated webhooks.
 
 ```mermaid
-flowchart TD
-    A["Course completion form"] --> B["Validate + create certificate ID"]
-    B --> C{"Valid and not duplicate?"}
-    C -- "No" --> D["Log rejected / skip duplicate"]
-    C -- "Yes" --> E["Log pending"]
-    E --> F["Shared certificate pipeline"]
-    F --> G["Copy Google Docs template"]
-    G --> H["Fill template + export PDF"]
-    H --> I["Archive PDF in Drive"]
-    I --> J{"Delivery required?"}
-    J -- "Yes" --> K["Mark sending"]
-    K --> L["Gmail delivery"]
-    L --> M{"Email outcome"}
-    M -- "Success" --> N["Mark issued"]
-    M -- "Uncertain / error" --> O["Mark delivery_unknown"]
-    J -- "No: backfill" --> P["Mark regenerated"]
+flowchart LR
+    A["WooCommerce<br/>webhook"] --> B{"Topic =<br/>order.processing?"}
+    B -- "No" --> X["Respond: Ignored"]
+    B -- "Yes" --> C{"HMAC<br/>valid?"}
+    C -- "Yes" --> D["Sanitize and<br/>update sheet"] --> E["Email tracking link"] --> F["200 OK"]
+    C -- "No" --> G["Log failure"] --> H["401"]
 ```
 
-**Workflow and output evidence**
+[![Order tracking workflow canvas](order-tracking-workflow/assets/n8n-workflow-canvas.png)](order-tracking-workflow/assets/n8n-workflow-canvas.png)
 
-<div align="center">
-<img src="certificate-automation-system/assets/demo-4-complete-workflow-v2.png" alt="Certificate automation full workflow and demo" width="100%">
-<br><sub>Hybrid certificate workflow — issuance, catch-up, backfill, and reporting lanes</sub>
-</div>
+[**Read the full case study →**](order-tracking-workflow/README.md) · [Demo package (synthetic data)](order-tracking-workflow/samples/README.md)
 
-<div align="center">
-<img src="certificate-automation-system/assets/demo-3-generated-certificate-pdf.png" alt="Generated certificate PDF preview" width="72%">
-<br><sub>Generated certificate PDF preview</sub>
-</div>
+* * *
 
-**Core stack:** n8n · Google Forms · Google Sheets · Google Docs · Google Drive · Gmail
+### 4. AI Recruitment Assistant
 
-[**Open the full case study →**](certificate-automation-system/README.md)
+- **Business problem:** Recruiters spend time on duplicate checks, sorting candidates by seniority and standard replies.
+- **Solution:** Applications from a form are checked for duplicates, classified by a Gemini agent into four seniority levels, stored in Google Sheets, and sent to the recruiter on Telegram with Accept and Reject buttons. A button tap triggers the email and status update.
+- **Key features:** strict JSON output from the model, prompt-injection-aware instructions, duplicate protection, human-in-the-loop decision, status lifecycle.
+- **Technologies:** n8n, Google Gemini, Google Sheets, Telegram Bot API, Gmail, JavaScript.
 
----
-
----
-
-# 🧩 More Projects
-
-| Project | Type | What it demonstrates | Case study |
-|---|---|---|---|
-| **HSE Incident Weekly Analysis** | **Team project** | Scheduled Outlook-to-report pipeline with AI agent, structured output, model fallback and heartbeat/error paths | [Open](hse-incident-weekly-analysis/README.md) |
-| **WooCommerce Order Tracking** | DEPI track project | HMAC signature verification on the raw body, topic filtering, sanitization, Apps Script integration | [Open](order-tracking-workflow/README.md) |
-| **AI Recruitment Assistant** | Independent | Duplicate check, Gemini classification, human Accept/Reject via Telegram (recruiter-only authorization added) | [Open](automated-HR-recruitment-assistant/README.md) |
-| **Supabase RAG AI Agent** | Independent | Drive ingestion, text splitting, Supabase vectors, grounded Telegram answers | [Open](supabase-rag-ai-agent/README.md) |
-| **Alexa Assistant V2** | Independent | Tool-calling agent over Gmail, Calendar, SerpApi and Airtable with user allow-list and deletion rules | [Open](alexa-assistant-v2/README.md) |
-| **Multi-Agent Patterns** | Independent | Supervisor agent coordinating a search agent and an analyst agent | [Open](multi-agent-patterns/README.md) |
-| **ASTROHEALTH** | Collaborative research prototype | Four n8n workflows around a simulated astronaut-health backend; separate repository | [Repository](https://github.com/Omar-Ayman0/NASA-Space-APP-Project) |
-
-> Status labels are deliberate: *team*, *track project*, *prototype* and *client deployment* are different things and are never mixed.
-
----
-
-# 🛠️ Technical Toolkit
-
-| Area | Technologies and concepts |
-|---|---|
-| **Workflow automation** | n8n, webhook and schedule triggers, loops, routing, retries, error paths |
-| **AI and LLMs** | Google Gemini, OpenRouter, AI Agent nodes, tool calling, structured output, prompt design, model fallback |
-| **RAG and retrieval** | Supabase Vector Store, embeddings, document loaders, retrieval-as-tool, Google Drive ingestion |
-| **APIs and integrations** | REST APIs, HTTP Request, Telegram Bot API, Gmail, Google Sheets, Google Drive, Google Calendar, Microsoft Outlook, Airtable, WooCommerce webhooks |
-| **Security and validation** | HMAC signature verification, header authentication, input sanitization, schema validation, deterministic business rules |
-| **Programming** | JavaScript, n8n Code nodes, Google Apps Script |
-| **Document automation** | PDF text extraction, OCR.space, Google Docs templates, PDF generation, XLSX reporting |
-
-## 🧠 Engineering Principles
-
-- **Deterministic checks around AI:** model output is validated before it drives downstream business actions.
-- **Human authority for sensitive decisions:** candidate screening and invoice review retain a human approval step.
-- **Explicit workflow states:** status fields and ledgers make processing outcomes easier to inspect.
-- **Defensive integration design:** validate webhook signatures, sanitize input, and handle upstream failures.
-- **Grounded AI behavior:** prompts and retrieval flows are designed to reduce unsupported answers.
-- **Honest evidence:** demonstrations, team projects, client deployments, and pending tests are labeled separately.
-
----
-
-## ✅ Quality Checks
-
-Run locally (Node 18+, no dependencies) or automatically on every push through GitHub Actions:
-
-```bash
-node scripts/validate-repo.js                                   # JSON validity, wiring, placeholders, secrets, links
-node students-booking-system-v2/tests/run-engine-tests.js      # V2 booking engine logic (27 checks)
-node certificate-automation-system/tests/run-code-node-tests.js # certificate Code nodes + wiring (32 checks)
-node invoice-processing-system/tests/run-code-node-tests.js     # invoice validation + routing (10 checks)
+```mermaid
+flowchart LR
+    A["Application<br/>form"] --> B{"Duplicate<br/>email?"}
+    B -- "Yes" --> N["Telegram alert"]
+    B -- "No" --> C["Gemini agent<br/>classify level"] --> D["Google Sheets"] --> E["Telegram<br/>Accept / Reject"]
+    E --> F["Gmail +<br/>status update"]
 ```
 
-These are **offline logic tests**. They do not call Google, Telegram, Gmail or n8n, and they are not a concurrency or end-to-end test. Each project's `TEST_REPORT` / limitations section says which scenarios are still pending.
+[![HR workflow canvas](automated-HR-recruitment-assistant/assets/n8n-workflow-canvas.png)](automated-HR-recruitment-assistant/assets/n8n-workflow-canvas.png)
 
-## 📁 Repository Structure
+[**Read the full case study →**](automated-HR-recruitment-assistant/README.md)
 
-```text
+* * *
+
+### 5. Students Booking System
+
+- **Business problem:** A tutoring center handled registrations manually, checking duplicates and group capacity by hand.
+- **Solution:** New form responses trigger a workflow that detects duplicates, counts seats against a per-group limit, writes the student to the group roster or a waiting list, and notifies staff on Telegram with a prefilled WhatsApp link.
+- **Key features:** duplicate detection by student number, per-group seat limits, waiting list, dynamic sheet routing, retries on reads.
+- **Technologies:** n8n, Google Sheets, Telegram Bot API, JavaScript.
+- **Production deployment:** 500+ registrations processed; delivered within 30 days.
+
+```mermaid
+flowchart LR
+    A["New form row"] --> B{"Duplicate?"}
+    B -- "Yes" --> N["Duplicate alert"]
+    B -- "No" --> C{"Group<br/>full?"}
+    C -- "Yes" --> W["Waiting list"] --> M["Telegram"]
+    C -- "No" --> R["Group roster +<br/>master roster"] --> M
+```
+
+[![Students booking workflow canvas](students-booking-system/assets/students-booking-system.png)](students-booking-system/assets/students-booking-system.png)
+
+[**Read the full case study →**](students-booking-system/README.md)
+
+## Project Directory
+
+| # | Project                      | Also known as                                          | Folder                                                                 | What it demonstrates                                                                         | Highlight                                                                     |
+|---|------------------------------|--------------------------------------------------------|------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| 1 | **ASTROHEALTH — AI Automation Layer** | NASA Space Apps Challenge 2026 — Team Project  | [astrohealth-nasa-space-apps](astrohealth-nasa-space-apps)             | Evidence-verified Gemini agents, fail-closed validation, idempotent escalation, typed errors | **Flagship** · **Team project** · Local 3rd place, Global round qualifier · 5 workflows · 2 Gemini agents · 64 offline checks |
+| 2 | HSE Incident Weekly Analysis | HSE Incident Weekly Analysis — Team Project            | [hse-incident-weekly-analysis](hse-incident-weekly-analysis)           | Scheduled AI analysis, structured output, model fallback, error handling                     | **Team project** · AI-generated weekly HTML reports                           |
+| 3 | Order Tracking Workflow      | Order Tracking Workflow                                | [order-tracking-workflow](order-tracking-workflow)                     | Webhook security (HMAC), Apps Script integration, transactional email                        | HMAC-verified webhook · DEPI project                                          |
+| 4 | AI Recruitment Assistant     | AI-Driven HR Recruitment & Candidate Evaluation System | [automated-HR-recruitment-assistant](automated-HR-recruitment-assistant) | LLM classification, human-in-the-loop via Telegram                                         | Human-in-the-loop approvals via Telegram                                      |
+| 5 | Students Booking System      | Student Booking Automation System                      | [students-booking-system](students-booking-system)                     | Sheet-driven registration logic, capacity limits, waiting list                               | Production deployment: 500+ registrations processed; delivered within 30 days |
+| 6 | Alexa Assistant V2           | Executive AI Assistant                                 | [alexa-assistant-v2](alexa-assistant-v2)                               | Tool-calling agent (Gmail, Calendar, SerpApi, Airtable)                                      | 17 integrated tools                                                           |
+| 7 | Supabase RAG AI Agent        | RAG Knowledge Base & AI Chatbot                        | [supabase-rag-ai-agent](supabase-rag-ai-agent)                         | RAG with a Supabase vector store, Drive-triggered ingestion                                  | Vector retrieval pipeline                                                     |
+| 8 | Multi-Agent Patterns         | Marketing Intelligence Multi-Agent System              | [multi-agent-patterns](multi-agent-patterns)                           | Supervisor agent with research and analyst sub-agents                                        | Multi-agent orchestration                                                     |
+
+## Engineering Concepts
+
+- **AI that cannot be trusted blindly:** the model explains, code verifies. Evidence is checked against the tool trace, malformed output is replaced by a deterministic fallback (ASTROHEALTH).
+- **Human in the loop:** AI classifies, a person approves (recruitment assistant, ASTROHEALTH incident review).
+- **Webhook security:** signature verification on the raw body before any processing (order tracking); header-authenticated REST between services (ASTROHEALTH).
+- **Idempotency and typed errors:** deterministic request keys so retries are safe, and distinct responses for invalid input, conflicts and unavailable dependencies (ASTROHEALTH).
+- **Grounded AI:** retrieval-first prompts, "Not specified" for missing data, anti-fabrication instructions (RAG, HSE, multi-agent).
+- **Structured output:** JSON schemas and strict output formats so downstream nodes stay predictable.
+- **Agent design:** tool-calling agents, supervisor and sub-agent separation of duties, bounded iterations.
+- **Resilience:** retries, fallback models, heartbeat emails and error-alert paths.
+- **Data hygiene:** sanitising inputs, escaping HTML, treating user content as untrusted in prompts.
+
+## Technology Stack
+
+n8n · Google Gemini · OpenRouter · Supabase (vector store) · Telegram Bot API · Gmail · Google Sheets · Google Drive · Google Calendar · Google Apps Script · Microsoft Outlook · Airtable · SerpApi · WooCommerce webhooks · REST APIs · JavaScript
+
+## Repository Structure
+
+```
 .
-├── README.md  ·  README.ar.md (Arabic summary)
-├── CHANGELOG.md  ·  CONTRIBUTING.md  ·  PROJECTS_INDEX.md  ·  LICENSE
-├── scripts/validate-repo.js
-├── .github/workflows/checks.yml
-├── docs/guides/PROJECT_README_TEMPLATE.md
-├── invoice-processing-system/
-├── students-booking-system/            # V1 (client deployment)
-├── students-booking-system-v2/         # V2 reliability upgrade (demo)
-├── certificate-automation-system/
+├── README.md
+├── LICENSE
+├── tests/                              # offline logic tests + manual test plan
+├── astrohealth-nasa-space-apps/        # flagship team project (5 workflows)
+│   ├── workflows/                      # five importable n8n exports
+│   ├── tests/                          # offline logic tests for the exports
+│   └── assets/                         # screenshots, canvases, demo video
 ├── hse-incident-weekly-analysis/       # team project
 ├── order-tracking-workflow/
 ├── automated-HR-recruitment-assistant/
-├── supabase-rag-ai-agent/
+├── students-booking-system/
 ├── alexa-assistant-v2/
+├── supabase-rag-ai-agent/
 └── multi-agent-patterns/
+    └── multi-agent-system/
 ```
 
-ASTROHEALTH lives in a separate repository (linked above).
+Each project folder contains a `README.md`, the importable workflow export (`workflow.json`, or a `workflows/` folder when a project has several) and an `assets/` folder with screenshots.
 
-## ▶️ Getting Started
+## Testing
 
-1. Choose a project folder and read its `README.md` first.
-2. Review the architecture, setup requirements, credentials, and known limitations.
-3. Import the provided workflow JSON into your n8n instance where an export is included.
-4. Configure your own credentials and environment-specific values inside n8n.
-5. Test with synthetic or otherwise authorized data before enabling a workflow.
+Offline logic tests of the Code nodes and workflow wiring (`node tests/run-code-node-tests.js`) and a manual end-to-end test plan are in [`tests/`](tests). The ASTROHEALTH project has its own suite (`node astrohealth-nasa-space-apps/tests/run-code-node-tests.js`, 64 checks) that runs the real Code-node source and validation expressions from its five exports. The offline tests use synthetic data and are not n8n executions; see [TEST_REPORT](tests/TEST_REPORT.md).
 
-**Security note:** Workflow exports are provided as public templates. Do not commit API keys, access tokens, private webhook URLs, personal records, or configured production credentials. Use each project's setup guide and replace placeholders in your own environment.
+## Setup and Usage
 
-## 📬 Connect
+1. Open a project folder and read its README (overview, architecture, limitations).
+2. In n8n, choose **Import from File** and select the project's `workflow.json` (for ASTROHEALTH, the five files in `workflows/`; for multi-agent patterns, `multi-agent-system/workflow.json`).
+3. Create the credentials named in the project README. **No secrets are included in this repository.**
+4. Replace placeholder values (`YOUR_...`, `REPLACE_WITH_YOUR_CREDENTIAL`, `example.com` addresses, the default backend URL in ASTROHEALTH) with your own.
+5. Run a manual or test execution before activating.
 
-<div align="center">
+These workflows are exported examples, not packaged products. Each README lists known limitations and the project's status; review them before any real use.
 
-**Interested in AI automation, n8n workflows, or integration engineering?**
+## Contact
 
-<a href="https://github.com/Omar-Ayman0"><img src="https://img.shields.io/badge/GitHub-Explore%20my%20work-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
-<a href="https://www.linkedin.com/in/omar-ayman-2a2182390/"><img src="https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn"></a>
+- LinkedIn: [linkedin.com/in/omar-ayman-2a2182390](https://www.linkedin.com/in/omar-ayman-2a2182390)
+- GitHub: [github.com/Omar-Ayman0](https://github.com/Omar-Ayman0)
+- Email: [omarayman.mail@gmail.com](mailto:omarayman.mail@gmail.com)
 
-</div>
+## License
 
----
-
-<div align="center">
-<sub>Built to document practical engineering work, technical learning, and continuous improvement.</sub>
-</div>
+Released under the [MIT License](LICENSE).
