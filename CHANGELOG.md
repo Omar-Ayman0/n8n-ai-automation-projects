@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Featured projects reordered & Additional Team Projects section
+
+- Reordered `README.md` Featured Projects to: (1) NEXORA, (2) ASTROHEALTH, (3) Students Booking System, (4) Intelligent Invoice Processing System, (5) Order Tracking Workflow, (6) Certificate Automation System — Hybrid V2.
+- Moved `HSE Incident Weekly Analysis` into a dedicated `Additional Team Projects` section while retaining team collaboration attribution.
+- Synced `Project Directory`, `PROJECTS_INDEX.md`, and `README.ar.md` to the new order.
+
 ## 2026-12-14 — Portfolio cleanup & polish
 
 - Linked `assets/portfolio-hero.svg` at the top of `README.md` and aligned `Students Booking System` metric phrasing (`author-reported`) with its case study.

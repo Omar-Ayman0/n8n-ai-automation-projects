@@ -86,29 +86,52 @@ flowchart LR
 
 * * *
 
-### 3. HSE Incident Weekly Analysis — Team Project
+### 3. Students Booking System
 
-> Developed collaboratively by a team; see the [Team & Collaboration](hse-incident-weekly-analysis/README.md#team--collaboration) section. It is not presented as individual work.
-
-- **Business problem:** HSE managers compile weekly incident summaries by hand from notification emails.
-- **Solution:** A scheduled n8n workflow reads a week of Outlook incident emails, has an AI agent extract severity, root causes and trends into a validated JSON schema, and emails an HTML report every Monday at 08:00 (Cairo time).
-- **Key features:** Gemini primary model with OpenRouter fallback; Outlook tools for the agent; structured output parser; HTML-escaped report; "no incidents" heartbeat email; dedicated error-alert path.
-- **Technologies:** n8n, Google Gemini, OpenRouter, Microsoft Outlook, Gmail, JavaScript.
+- **Business problem:** A tutoring center handled registrations manually, checking duplicates and group capacity by hand.
+- **Solution:** New form responses trigger a workflow that detects duplicates, counts seats against a per-group limit, writes the student to the group roster or a waiting list, and notifies staff on Telegram with a prefilled WhatsApp link.
+- **Key features:** duplicate detection by student number, per-group seat limits, waiting list, dynamic sheet routing, retries on reads.
+- **Technologies:** n8n, Google Sheets, Telegram Bot API, JavaScript.
+- **Production deployment:** 500+ registrations processed; delivered within 30 days *(author-reported)*.
 
 ```mermaid
 flowchart LR
-    A["Schedule<br/>Mon 08:00"] --> B["Outlook<br/>last 7 days"] --> C["Clean and<br/>prepare"] --> D{"Any<br/>incidents?"}
-    D -- "No" --> E["No-incidents<br/>email"]
-    D -- "Yes" --> F["AI Agent<br/>structured output"] --> G["HTML report"] --> H["Gmail"]
+    A["New form row"] --> B{"Duplicate?"}
+    B -- "Yes" --> N["Duplicate alert"]
+    B -- "No" --> C{"Group<br/>full?"}
+    C -- "Yes" --> W["Waiting list"] --> M["Telegram"]
+    C -- "No" --> R["Group roster +<br/>master roster"] --> M
 ```
 
-[![HSE workflow canvas](hse-incident-weekly-analysis/assets/n8n-workflow-canvas.png)](hse-incident-weekly-analysis/assets/n8n-workflow-canvas.png)
+[![Students booking workflow canvas](students-booking-system/assets/students-booking-system.png)](students-booking-system/assets/students-booking-system.png)
 
-[**Read the full case study →**](hse-incident-weekly-analysis/README.md) · [Sample report (demo data)](hse-incident-weekly-analysis/samples/README.md)
+[**Read the full case study →**](students-booking-system/README.md)
 
 * * *
 
-### 4. Order Tracking Workflow
+### 4. Intelligent Invoice Processing System
+
+- **Business problem:** Manual invoice entry is slow, while raw OCR and LLM outputs can contain missing fields, math discrepancies, or duplicates that a model's self-reported confidence does not catch.
+- **Solution:** An authenticated webhook accepts PDF or image invoices, extracts the PDF text layer first with OCR.space fallback, normalizes Arabic-Indic/Persian digits, extracts structured fields via Google Gemini, validates totals/dates/source grounding in JavaScript, and pauses flagged records for Gmail human-in-the-loop approval before routing to Google Sheets.
+- **Key features:** header-authenticated webhook intake, hybrid PDF/OCR extraction, deterministic validation rules independent of model confidence, Gmail Approve/Reject custom form, status-based ledger routing.
+- **Verification:** 10 offline checks covering validation rules, Arabic-digit normalization, human approval routing, and ledger fields (not live n8n executions).
+- **Technologies:** n8n, OCR.space, Google Gemini, JavaScript, Gmail, Google Sheets.
+- **Context:** built in the DEPI AI Automation track; recorded demo with a scanned test invoice.
+
+```mermaid
+flowchart LR
+    A["POST /invoice-intake<br/>Header Auth"] --> B["PDF text layer<br/>or OCR.space"] --> C["Normalize digits<br/>+ Gemini JSON"] --> D["JS validation<br/>rules"]
+    D -- "Clean" --> E["Auto-approved<br/>ledger"]
+    D -- "Flagged" --> F["Gmail Approve/Reject<br/>human review"] --> E
+```
+
+[![Invoice processing workflow canvas](invoice-processing-system/assets/n8n-workflow-canvas.png)](invoice-processing-system/assets/n8n-workflow-canvas.png)
+
+[**Read the full case study →**](invoice-processing-system/README.md) · [Offline tests](invoice-processing-system/tests/run-code-node-tests.js)
+
+* * *
+
+### 5. Order Tracking Workflow
 
 - **Business problem:** Small online stores need to send customers a tracking link without exposing their back office, and a public webhook must reject forged requests.
 - **Solution:** A WooCommerce webhook triggers an n8n workflow that verifies the HMAC signature, registers the order through a Google Apps Script web app and emails the customer a tracking URL.
@@ -131,47 +154,46 @@ flowchart LR
 
 * * *
 
-### 5. AI Recruitment Assistant
+### 6. Certificate Automation System — Hybrid V2
 
-- **Business problem:** Recruiters spend time on duplicate checks, sorting candidates by seniority and standard replies.
-- **Solution:** Applications from a form are checked for duplicates, classified by a Gemini agent into four seniority levels, stored in Google Sheets, and sent to the recruiter on Telegram with Accept and Reject buttons. A button tap triggers the email and status update.
-- **Key features:** strict JSON output from the model, prompt-injection-aware instructions, duplicate protection, human-in-the-loop decision, status lifecycle.
-- **Technologies:** n8n, Google Gemini, Google Sheets, Telegram Bot API, Gmail, JavaScript.
-
-```mermaid
-flowchart LR
-    A["Application<br/>form"] --> B{"Duplicate<br/>email?"}
-    B -- "Yes" --> N["Telegram alert"]
-    B -- "No" --> C["Gemini agent<br/>classify level"] --> D["Google Sheets"] --> E["Telegram<br/>Accept / Reject"]
-    E --> F["Gmail +<br/>status update"]
-```
-
-[![HR workflow canvas](automated-HR-recruitment-assistant/assets/n8n-workflow-canvas.png)](automated-HR-recruitment-assistant/assets/n8n-workflow-canvas.png)
-
-[**Read the full case study →**](automated-HR-recruitment-assistant/README.md)
-
-* * *
-
-### 6. Students Booking System
-
-- **Business problem:** A tutoring center handled registrations manually, checking duplicates and group capacity by hand.
-- **Solution:** New form responses trigger a workflow that detects duplicates, counts seats against a per-group limit, writes the student to the group roster or a waiting list, and notifies staff on Telegram with a prefilled WhatsApp link.
-- **Key features:** duplicate detection by student number, per-group seat limits, waiting list, dynamic sheet routing, retries on reads.
-- **Technologies:** n8n, Google Sheets, Telegram Bot API, JavaScript.
-- **Production deployment:** 500+ registrations processed; delivered within 30 days *(author-reported)*.
+- **Business problem:** Issuing course-completion certificates manually causes duplicates and outdated templates, while naive retries after a partial email failure can double-send certificates.
+- **Solution:** A 4-lane n8n workflow (form issuance, nightly catch-up, manual template backfill, and weekly XLSX reporting) sharing a single Google Docs → Drive PDF pipeline with delivery-safe ledger transitions (`pending → sending → issued / delivery_unknown`).
+- **Key features:** input & score validation before writes, `cert_id` deduplication, delivery-safety `sending` lock before Gmail (`delivery_unknown` instead of blind retries), backfill regeneration without re-emailing, bounded batches (20 rows).
+- **Verification:** 32 offline checks verifying Code nodes, state transitions, and workflow wiring (prototype; no live E2E execution log in this repo).
+- **Technologies:** n8n, Google Sheets, Google Docs, Google Drive, Gmail, JavaScript.
 
 ```mermaid
 flowchart LR
-    A["New form row"] --> B{"Duplicate?"}
-    B -- "Yes" --> N["Duplicate alert"]
-    B -- "No" --> C{"Group<br/>full?"}
-    C -- "Yes" --> W["Waiting list"] --> M["Telegram"]
-    C -- "No" --> R["Group roster +<br/>master roster"] --> M
+    A["Form / Catch-up /<br/>Backfill lanes"] --> B["Validate +<br/>cert_id dedup"] --> C["Google Docs<br/>→ PDF + Drive"] --> D{"Issue mode?"}
+    D -- "Yes" --> E["Mark sending<br/>→ Gmail → issued"]
+    D -- "Backfill" --> F["Mark regenerated<br/>no email"]
 ```
 
-[![Students booking workflow canvas](students-booking-system/assets/students-booking-system.png)](students-booking-system/assets/students-booking-system.png)
+[![Certificate automation workflow canvas](certificate-automation-system/assets/demo-4-complete-workflow-v2.png)](certificate-automation-system/assets/demo-4-complete-workflow-v2.png)
 
-[**Read the full case study →**](students-booking-system/README.md)
+[**Read the full case study →**](certificate-automation-system/README.md) · [Offline tests](certificate-automation-system/tests/run-code-node-tests.js)
+
+## Additional Team Projects
+
+### HSE Incident Weekly Analysis — Team Project
+
+> Developed collaboratively by a team (see [Team & Collaboration](hse-incident-weekly-analysis/README.md#team--collaboration)). Included as a documented team project and not presented as individual work; individual member responsibilities are not split because they are not separately recorded in the project files.
+
+- **Business problem:** HSE managers compile weekly incident summaries by hand from notification emails.
+- **Solution:** A scheduled n8n workflow reads a week of Outlook incident emails, has an AI agent extract severity, root causes and trends into a validated JSON schema, and emails an HTML report every Monday at 08:00 (Cairo time).
+- **Key features:** Gemini primary model with OpenRouter fallback; Outlook tools for the agent; structured output parser; HTML-escaped report; "no incidents" heartbeat email; dedicated error-alert path.
+- **Technologies:** n8n, Google Gemini, OpenRouter, Microsoft Outlook, Gmail, JavaScript.
+
+```mermaid
+flowchart LR
+    A["Schedule<br/>Mon 08:00"] --> B["Outlook<br/>last 7 days"] --> C["Clean and<br/>prepare"] --> D{"Any<br/>incidents?"}
+    D -- "No" --> E["No-incidents<br/>email"]
+    D -- "Yes" --> F["AI Agent<br/>structured output"] --> G["HTML report"] --> H["Gmail"]
+```
+
+[![HSE workflow canvas](hse-incident-weekly-analysis/assets/n8n-workflow-canvas.png)](hse-incident-weekly-analysis/assets/n8n-workflow-canvas.png)
+
+[**Read the full case study →**](hse-incident-weekly-analysis/README.md) · [Sample report (demo data)](hse-incident-weekly-analysis/samples/README.md)
 
 ## Project Directory
 
@@ -179,16 +201,16 @@ flowchart LR
 |---|------------------------------|--------------------------------------------------------|------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
 | 1 | **NEXORA — Talk-to-Your-Data Analyst Agent** | Capstone Project #14 (DEPI) — Team Project | [nexora-talk-to-your-data-analyst](nexora-talk-to-your-data-analyst) | Multi-workflow SQL + RAG orchestration, SQL Guard, grounded insight verification, bounded retries | **Flagship** · **Team project** · 8 workflows · 136 functional nodes · 38 offline checks |
 | 2 | **ASTROHEALTH — AI Automation Layer** | NASA Space Apps Challenge 2026 — Team Project  | [astrohealth-nasa-space-apps](astrohealth-nasa-space-apps)             | Evidence-verified Gemini agents, fail-closed validation, idempotent escalation, typed errors | **Flagship** · **Team project** · Local 3rd place, Global round qualifier · 5 workflows · 2 Gemini agents · 64 offline checks |
-| 3 | HSE Incident Weekly Analysis | HSE Incident Weekly Analysis — Team Project            | [hse-incident-weekly-analysis](hse-incident-weekly-analysis)           | Scheduled AI analysis, structured output, model fallback, error handling                     | **Team project** · AI-generated weekly HTML reports                           |
-| 4 | Order Tracking Workflow      | Order Tracking Workflow                                | [order-tracking-workflow](order-tracking-workflow)                     | Webhook security (HMAC), Apps Script integration, transactional email                        | HMAC-verified webhook · DEPI project                                          |
-| 5 | AI Recruitment Assistant     | AI-Driven HR Recruitment & Candidate Evaluation System | [automated-HR-recruitment-assistant](automated-HR-recruitment-assistant) | LLM classification, human-in-the-loop via Telegram                                         | Human-in-the-loop approvals via Telegram                                      |
-| 6 | Students Booking System      | Student Booking Automation System                      | [students-booking-system](students-booking-system)                     | Sheet-driven registration logic, capacity limits, waiting list                               | Production deployment: 500+ registrations processed; delivered within 30 days (author-reported) |
-| 7 | Alexa Assistant V2           | Executive AI Assistant                                 | [alexa-assistant-v2](alexa-assistant-v2)                               | Tool-calling agent (Gmail, Calendar, SerpApi, Airtable)                                      | 17 integrated tools                                                           |
-| 8 | Supabase RAG AI Agent        | RAG Knowledge Base & AI Chatbot                        | [supabase-rag-ai-agent](supabase-rag-ai-agent)                         | RAG with a Supabase vector store, Drive-triggered ingestion                                  | Vector retrieval pipeline                                                     |
-| 9 | Multi-Agent Patterns         | Marketing Intelligence Multi-Agent System              | [multi-agent-patterns](multi-agent-patterns)                           | Supervisor agent with research and analyst sub-agents                                        | Multi-agent orchestration                                                     |
-| 10 | Intelligent Invoice Processing | Invoice Processing & Human-in-the-Loop Validation | [invoice-processing-system](invoice-processing-system) | Gemini extraction, JavaScript validation, human approval | DEPI training project · 10 offline checks |
-| 11 | Students Booking System V2 | Reliability engineering | [students-booking-system-v2](students-booking-system-v2) | `event_id`, ledger and lock-based duplicate protection in Apps Script | Development and demo version (not the client delivery) · 27 offline checks |
-| 12 | Certificate Automation System | Hybrid V2 | [certificate-automation-system](certificate-automation-system) | PDF certificate issuing with states `pending → sending → issued / delivery_unknown` | Prototype · 32 offline checks |
+| 3 | Students Booking System      | Student Booking Automation System                      | [students-booking-system](students-booking-system)                     | Sheet-driven registration logic, capacity limits, waiting list                               | Production deployment: 500+ registrations processed; delivered within 30 days (author-reported) |
+| 4 | Intelligent Invoice Processing | Invoice Processing & Human-in-the-Loop Validation | [invoice-processing-system](invoice-processing-system) | Gemini extraction, JavaScript validation, human approval | DEPI training project · 10 offline checks |
+| 5 | Order Tracking Workflow      | Order Tracking Workflow                                | [order-tracking-workflow](order-tracking-workflow)                     | Webhook security (HMAC), Apps Script integration, transactional email                        | HMAC-verified webhook · DEPI project                                          |
+| 6 | Certificate Automation System | Hybrid V2 | [certificate-automation-system](certificate-automation-system) | PDF certificate issuing with states `pending → sending → issued / delivery_unknown` | Prototype · 32 offline checks |
+| 7 | HSE Incident Weekly Analysis | HSE Incident Weekly Analysis — Team Project            | [hse-incident-weekly-analysis](hse-incident-weekly-analysis)           | Scheduled AI analysis, structured output, model fallback, error handling                     | **Additional Team Project** · AI-generated weekly HTML reports                |
+| 8 | AI Recruitment Assistant     | AI-Driven HR Recruitment & Candidate Evaluation System | [automated-HR-recruitment-assistant](automated-HR-recruitment-assistant) | LLM classification, human-in-the-loop via Telegram                                         | Human-in-the-loop approvals via Telegram                                      |
+| 9 | Students Booking System V2 | Reliability engineering | [students-booking-system-v2](students-booking-system-v2) | `event_id`, ledger and lock-based duplicate protection in Apps Script | Development and demo version (not the client delivery) · 27 offline checks |
+| 10 | Alexa Assistant V2           | Executive AI Assistant                                 | [alexa-assistant-v2](alexa-assistant-v2)                               | Tool-calling agent (Gmail, Calendar, SerpApi, Airtable)                                      | 17 integrated tools                                                           |
+| 11 | Supabase RAG AI Agent        | RAG Knowledge Base & AI Chatbot                        | [supabase-rag-ai-agent](supabase-rag-ai-agent)                         | RAG with a Supabase vector store, Drive-triggered ingestion                                  | Vector retrieval pipeline                                                     |
+| 12 | Multi-Agent Patterns         | Marketing Intelligence Multi-Agent System              | [multi-agent-patterns](multi-agent-patterns)                           | Supervisor agent with research and analyst sub-agents                                        | Multi-agent orchestration                                                     |
 
 ## Engineering Concepts
 
