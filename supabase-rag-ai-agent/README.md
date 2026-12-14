@@ -127,34 +127,3 @@ supabase-rag-ai-agent/
 ## 12. Project Status
 
 Workflow exported, documented and corrected (ingestion mapping, text splitter, prompt). The corrected version has not been executed end to end, and credentials and model names still need configuring. No deployment or accuracy metrics are claimed.
-
-
-## Architecture Diagram
-
-
-```mermaid
-flowchart LR
-  N0{{"Google Drive Trigger"}}
-  N1[("Download file")]
-  N2(["Embeddings Google Gemini"])
-  N3["Default Data Loader"]
-  N4(["AI Agent"])
-  N5(["Google Gemini Chat Model"])
-  N6["Simple Memory"]
-  N7(["Embeddings Google Gemini1"])
-  N8{{"Telegram Trigger"}}
-  N9[("Send a text message")]
-  N10(["Supabase Vector Store"])
-  N11(["Supabase Vector Store1"])
-  N0 --> N1
-  N1 --> N10
-  N2 --> N10
-  N3 --> N10
-  NS["Recursive Character Text Splitter"]
-  NS --> N3
-  N4 --> N9
-  N6 --> N4
-  N7 --> N11
-  N8 --> N4
-  N11 --> N4
-```

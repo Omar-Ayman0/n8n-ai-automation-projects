@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Portfolio cleanup & polish
+
+- Linked `assets/portfolio-hero.svg` at the top of `README.md` and aligned `Students Booking System` metric phrasing (`author-reported`) with its case study.
+- Removed leftover duplicate/internal files: `automated-HR-recruitment-assistant/hr-ai-agent.json`, `invoice-processing-system/PORTFOLIO-ENTRY.md`, and `REPOSITORY_CHANGELOG.md`.
+- Removed duplicate trailing `## Architecture Diagram` sections from 9 project READMEs (`alexa-assistant-v2`, `automated-HR-recruitment-assistant`, `certificate-automation-system`, `hse-incident-weekly-analysis`, `invoice-processing-system`, `multi-agent-patterns`, `order-tracking-workflow`, `students-booking-system`, `supabase-rag-ai-agent`), preserving Section 4 (`## 4. System Architecture`) in each.
+
 ## 2026-12-14 — NEXORA added
 
 - New flagship team project `nexora-talk-to-your-data-analyst/` (NEXORA — Talk-to-Your-Data Analyst Agent, DEPI Capstone #14; 8 n8n workflows, 136 functional nodes, 38 offline SQL Guard and workflow retry/memory checks, web app & workflow canvas screenshots). Added as project #1 at the top of `README.md`, `PROJECTS_INDEX.md`, and `README.ar.md`.

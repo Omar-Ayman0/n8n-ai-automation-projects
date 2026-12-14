@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/portfolio-hero.svg" alt="Omar Ayman — AI Automation Engineering Portfolio" width="100%">
+</p>
+
 # Omar Ayman Fathi — AI Automation Engineering Portfolio
 
 **AI Automation Engineer | n8n Workflow Automation | API Integrations**
@@ -154,7 +158,7 @@ flowchart LR
 - **Solution:** New form responses trigger a workflow that detects duplicates, counts seats against a per-group limit, writes the student to the group roster or a waiting list, and notifies staff on Telegram with a prefilled WhatsApp link.
 - **Key features:** duplicate detection by student number, per-group seat limits, waiting list, dynamic sheet routing, retries on reads.
 - **Technologies:** n8n, Google Sheets, Telegram Bot API, JavaScript.
-- **Production deployment:** 500+ registrations processed; delivered within 30 days.
+- **Production deployment:** 500+ registrations processed; delivered within 30 days *(author-reported)*.
 
 ```mermaid
 flowchart LR
@@ -178,7 +182,7 @@ flowchart LR
 | 3 | HSE Incident Weekly Analysis | HSE Incident Weekly Analysis — Team Project            | [hse-incident-weekly-analysis](hse-incident-weekly-analysis)           | Scheduled AI analysis, structured output, model fallback, error handling                     | **Team project** · AI-generated weekly HTML reports                           |
 | 4 | Order Tracking Workflow      | Order Tracking Workflow                                | [order-tracking-workflow](order-tracking-workflow)                     | Webhook security (HMAC), Apps Script integration, transactional email                        | HMAC-verified webhook · DEPI project                                          |
 | 5 | AI Recruitment Assistant     | AI-Driven HR Recruitment & Candidate Evaluation System | [automated-HR-recruitment-assistant](automated-HR-recruitment-assistant) | LLM classification, human-in-the-loop via Telegram                                         | Human-in-the-loop approvals via Telegram                                      |
-| 6 | Students Booking System      | Student Booking Automation System                      | [students-booking-system](students-booking-system)                     | Sheet-driven registration logic, capacity limits, waiting list                               | Production deployment: 500+ registrations processed; delivered within 30 days |
+| 6 | Students Booking System      | Student Booking Automation System                      | [students-booking-system](students-booking-system)                     | Sheet-driven registration logic, capacity limits, waiting list                               | Production deployment: 500+ registrations processed; delivered within 30 days (author-reported) |
 | 7 | Alexa Assistant V2           | Executive AI Assistant                                 | [alexa-assistant-v2](alexa-assistant-v2)                               | Tool-calling agent (Gmail, Calendar, SerpApi, Airtable)                                      | 17 integrated tools                                                           |
 | 8 | Supabase RAG AI Agent        | RAG Knowledge Base & AI Chatbot                        | [supabase-rag-ai-agent](supabase-rag-ai-agent)                         | RAG with a Supabase vector store, Drive-triggered ingestion                                  | Vector retrieval pipeline                                                     |
 | 9 | Multi-Agent Patterns         | Marketing Intelligence Multi-Agent System              | [multi-agent-patterns](multi-agent-patterns)                           | Supervisor agent with research and analyst sub-agents                                        | Multi-agent orchestration                                                     |
