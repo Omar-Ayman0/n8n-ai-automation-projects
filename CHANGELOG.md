@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — NEXORA added
+
+- New flagship team project `nexora-talk-to-your-data-analyst/` (NEXORA — Talk-to-Your-Data Analyst Agent, DEPI Capstone #14; 8 n8n workflows, 136 functional nodes, 38 offline SQL Guard and workflow retry/memory checks, web app & workflow canvas screenshots). Added as project #1 at the top of `README.md`, `PROJECTS_INDEX.md`, and `README.ar.md`.
+
 ## 2026-12-03 — ASTROHEALTH added
 
 - New flagship project `astrohealth-nasa-space-apps/` (NASA Space Apps 2026, team project; five n8n workflows, two Gemini agents, 64 offline checks). It is listed in the root README, `PROJECTS_INDEX.md` and `README.ar.md`.

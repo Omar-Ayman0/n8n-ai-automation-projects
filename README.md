@@ -18,17 +18,44 @@ I am a Computer Science student at Kafr El-Sheikh University (Egypt) and an earl
 
 | Area                  | Demonstrated in this repository                                                                                                                                                             |
 |-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Workflow automation   | n8n, schedule and webhook triggers, Google Sheets and Drive triggers, error-handling paths, retries, loops, idempotency keys, typed error responses                                         |
-| AI and LLMs           | AI Agent nodes, tool-calling agents, multi-agent (supervisor) design, structured output parsing, evidence verification of AI output, deterministic fallback, model fallback, Google Gemini, OpenRouter, prompt design |
-| RAG                   | Supabase vector store, embeddings, retrieval-as-tool, Drive-triggered ingestion                                                                                                             |
-| APIs and integrations | Telegram Bot API, Gmail, Google Sheets, Google Drive, Google Calendar, Microsoft Outlook, Airtable, SerpApi, WooCommerce webhooks, Google Apps Script web apps, HMAC signature verification, REST with header authentication |
+| Workflow automation   | n8n, schedule and webhook triggers, Google Sheets and Drive triggers, error-handling paths, retries, loops, idempotency keys, typed error responses, centralized error/threshold alerting |
+| AI and LLMs           | AI Agent nodes, tool-calling agents, multi-agent (supervisor) design, multi-workflow SQL/RAG orchestration, structured output parsing, evidence & number verification of AI output, bounded corrective retries, deterministic fallback, model fallback, Google Gemini, Groq, OpenRouter, prompt design |
+| RAG                   | Supabase vector store (`pgvector`), Gemini embeddings (`768`-dim), owner/shared access-filtered retrieval, Drive & PDF-ingestion pipelines |
+| APIs and integrations | Telegram Bot API, Gmail, Google Sheets, Google Drive, Google Calendar, Microsoft Outlook, Airtable, SerpApi, WooCommerce webhooks, Google Apps Script web apps, HMAC signature verification, REST with header authentication, PostgreSQL least-privilege roles |
 | Programming           | JavaScript (n8n Code nodes), regular expressions                                                                                                                                            |
 
 Further skills (such as Python) are listed on my CV and are not part of the workflows in this repository.
 
 ## Featured Projects
 
-### 1. ASTROHEALTH — NASA Space Apps Challenge 2026 — Flagship Team Project
+### 1. NEXORA — Talk-to-Your-Data Analyst Agent — Flagship Team Project
+
+> Built by a 6-member team as Capstone Project #14 in the DEPI AI & Automation program (with Abdullah Mohamed Abdullah, Abdalla Mohamed Awad, Amen Reda, Ali Ashour, and Menatalla Ibrahim). The web app, FastAPI proxy, and PostgreSQL schema are team work; **I was responsible for the AI Automation & n8n layer: all eight workflows (`WF-1`–`WF-8`), prompt & validation contracts, SQL Guard logic, and offline workflow tests**. See [Team & Collaboration](nexora-talk-to-your-data-analyst/README.md#6-team--collaboration). It is not presented as individual work.
+
+- **Business problem:** Sales managers need instant answers from real-estate sales data and PDF policy manuals (in English or Arabic) without waiting on an analyst, yet giving an LLM direct database access risks data modification or leaking customer PII.
+- **Solution:** An 8-workflow n8n multi-agent automation layer behind a JWT-authenticated FastAPI proxy and web app. `WF-1` validates requests, loads chat memory, classifies intent (`P-CLASSIFY`), and routes to `WF-2 → WF-3 → WF-5` (SQL generation, read-only SQL Guard execution, and grounded business insights with KPI cards & charts) or `WF-4` (owner/shared `pgvector` RAG with page citations), alongside `WF-6` (PDF ingestion), `WF-7` (Monday weekly digest), and `WF-8` (masked error handler & alerts).
+- **Key features:** 8 workflows (136 functional nodes); strict separation of duties (the SQL-writing LLM in `WF-2` holds zero DB credentials; `WF-3` is the sole read-only executor); SQL Guard allow-list + `1000`-row cap; bounded corrective retries on invalid JSON/citations/numbers; deterministic digest fallback; Gmail human-escalation alerts; non-blocking `chat_memory` fallback; `INSERT`-only audit logging.
+- **Verification:** 38 offline checks (`21` SQL Guard attack/allow cases + `17` workflow retry, memory & wiring tests) running real workflow code and expressions outside n8n (not live executions; 42-case live eval pending).
+- **Technologies:** n8n, Groq (`openai/gpt-oss-120b`), Google Gemini (`gemini-3.5-flash-lite`, `gemini-embedding-001`), Supabase PostgreSQL + `pgvector` (6 least-privilege roles), Gmail, JavaScript. Platform context: FastAPI proxy, static HTML/JS + Chart.js web app (team work).
+
+```mermaid
+flowchart LR
+    A["Web App + FastAPI Proxy<br/>JWT · rate limit"] --> B["WF-1<br/>Orchestrator + Memory"]
+    B -->|data| C["WF-2 SQL Analyst<br/>no DB creds"] --> D["WF-3 Safe Executor<br/>SQL Guard + readonly"] --> E["WF-5 Insight Writer<br/>numbers checked"]
+    B -->|definition| F["WF-4 Knowledge Agent<br/>pgvector + citations"]
+    B -->|escalation| G["Gmail Alert"]
+    H["WF-6 Ingestion<br/>PDF → vectors"] -.-> F
+    I["WF-7 Monday Digest"] --> D
+    B & C & D & E & F & H & I -.->|"on error"| J["WF-8 Error Handler"]
+```
+
+[![NEXORA Bilingual Chat with Verified SQL and KPI Cards](nexora-talk-to-your-data-analyst/assets/screenshots/01-chat-arabic-revenue.jpg)](nexora-talk-to-your-data-analyst/assets/screenshots/01-chat-arabic-revenue.jpg)
+
+[**Read the full case study →**](nexora-talk-to-your-data-analyst/README.md) · [Workflow canvases](nexora-talk-to-your-data-analyst/README.md#detailed-workflow-breakdown-with-n8n-canvases) · [Offline tests](nexora-talk-to-your-data-analyst/tests/run-nexora-tests.js)
+
+* * *
+
+### 2. ASTROHEALTH — NASA Space Apps Challenge 2026 — Team Project
 
 > Built by a team for the NASA Space Apps Challenge. The engine, backend and dashboards are team work; **I was responsible for the AI Automation layer: all five n8n workflows and both Gemini agents**. See the [Team & Collaboration](astrohealth-nasa-space-apps/README.md#team--collaboration) section. It is not presented as individual work, and it is not affiliated with or endorsed by NASA.
 
@@ -55,7 +82,7 @@ flowchart LR
 
 * * *
 
-### 2. HSE Incident Weekly Analysis — Team Project
+### 3. HSE Incident Weekly Analysis — Team Project
 
 > Developed collaboratively by a team; see the [Team & Collaboration](hse-incident-weekly-analysis/README.md#team--collaboration) section. It is not presented as individual work.
 
@@ -77,7 +104,7 @@ flowchart LR
 
 * * *
 
-### 3. Order Tracking Workflow
+### 4. Order Tracking Workflow
 
 - **Business problem:** Small online stores need to send customers a tracking link without exposing their back office, and a public webhook must reject forged requests.
 - **Solution:** A WooCommerce webhook triggers an n8n workflow that verifies the HMAC signature, registers the order through a Google Apps Script web app and emails the customer a tracking URL.
@@ -100,7 +127,7 @@ flowchart LR
 
 * * *
 
-### 4. AI Recruitment Assistant
+### 5. AI Recruitment Assistant
 
 - **Business problem:** Recruiters spend time on duplicate checks, sorting candidates by seniority and standard replies.
 - **Solution:** Applications from a form are checked for duplicates, classified by a Gemini agent into four seniority levels, stored in Google Sheets, and sent to the recruiter on Telegram with Accept and Reject buttons. A button tap triggers the email and status update.
@@ -121,7 +148,7 @@ flowchart LR
 
 * * *
 
-### 5. Students Booking System
+### 6. Students Booking System
 
 - **Business problem:** A tutoring center handled registrations manually, checking duplicates and group capacity by hand.
 - **Solution:** New form responses trigger a workflow that detects duplicates, counts seats against a per-group limit, writes the student to the group roster or a waiting list, and notifies staff on Telegram with a prefilled WhatsApp link.
@@ -146,33 +173,34 @@ flowchart LR
 
 | # | Project                      | Also known as                                          | Folder                                                                 | What it demonstrates                                                                         | Highlight                                                                     |
 |---|------------------------------|--------------------------------------------------------|------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| 1 | **ASTROHEALTH — AI Automation Layer** | NASA Space Apps Challenge 2026 — Team Project  | [astrohealth-nasa-space-apps](astrohealth-nasa-space-apps)             | Evidence-verified Gemini agents, fail-closed validation, idempotent escalation, typed errors | **Flagship** · **Team project** · Local 3rd place, Global round qualifier · 5 workflows · 2 Gemini agents · 64 offline checks |
-| 2 | HSE Incident Weekly Analysis | HSE Incident Weekly Analysis — Team Project            | [hse-incident-weekly-analysis](hse-incident-weekly-analysis)           | Scheduled AI analysis, structured output, model fallback, error handling                     | **Team project** · AI-generated weekly HTML reports                           |
-| 3 | Order Tracking Workflow      | Order Tracking Workflow                                | [order-tracking-workflow](order-tracking-workflow)                     | Webhook security (HMAC), Apps Script integration, transactional email                        | HMAC-verified webhook · DEPI project                                          |
-| 4 | AI Recruitment Assistant     | AI-Driven HR Recruitment & Candidate Evaluation System | [automated-HR-recruitment-assistant](automated-HR-recruitment-assistant) | LLM classification, human-in-the-loop via Telegram                                         | Human-in-the-loop approvals via Telegram                                      |
-| 5 | Students Booking System      | Student Booking Automation System                      | [students-booking-system](students-booking-system)                     | Sheet-driven registration logic, capacity limits, waiting list                               | Production deployment: 500+ registrations processed; delivered within 30 days |
-| 6 | Alexa Assistant V2           | Executive AI Assistant                                 | [alexa-assistant-v2](alexa-assistant-v2)                               | Tool-calling agent (Gmail, Calendar, SerpApi, Airtable)                                      | 17 integrated tools                                                           |
-| 7 | Supabase RAG AI Agent        | RAG Knowledge Base & AI Chatbot                        | [supabase-rag-ai-agent](supabase-rag-ai-agent)                         | RAG with a Supabase vector store, Drive-triggered ingestion                                  | Vector retrieval pipeline                                                     |
-| 8 | Multi-Agent Patterns         | Marketing Intelligence Multi-Agent System              | [multi-agent-patterns](multi-agent-patterns)                           | Supervisor agent with research and analyst sub-agents                                        | Multi-agent orchestration                                                     |
-| 9 | Intelligent Invoice Processing | Invoice Processing & Human-in-the-Loop Validation | [invoice-processing-system](invoice-processing-system) | Gemini extraction, JavaScript validation, human approval | DEPI training project · 10 offline checks |
-| 10 | Students Booking System V2 | Reliability engineering | [students-booking-system-v2](students-booking-system-v2) | `event_id`, ledger and lock-based duplicate protection in Apps Script | Development and demo version (not the client delivery) · 27 offline checks |
-| 11 | Certificate Automation System | Hybrid V2 | [certificate-automation-system](certificate-automation-system) | PDF certificate issuing with states `pending → sending → issued / delivery_unknown` | Prototype · 32 offline checks |
+| 1 | **NEXORA — Talk-to-Your-Data Analyst Agent** | Capstone Project #14 (DEPI) — Team Project | [nexora-talk-to-your-data-analyst](nexora-talk-to-your-data-analyst) | Multi-workflow SQL + RAG orchestration, SQL Guard, grounded insight verification, bounded retries | **Flagship** · **Team project** · 8 workflows · 136 functional nodes · 38 offline checks |
+| 2 | **ASTROHEALTH — AI Automation Layer** | NASA Space Apps Challenge 2026 — Team Project  | [astrohealth-nasa-space-apps](astrohealth-nasa-space-apps)             | Evidence-verified Gemini agents, fail-closed validation, idempotent escalation, typed errors | **Flagship** · **Team project** · Local 3rd place, Global round qualifier · 5 workflows · 2 Gemini agents · 64 offline checks |
+| 3 | HSE Incident Weekly Analysis | HSE Incident Weekly Analysis — Team Project            | [hse-incident-weekly-analysis](hse-incident-weekly-analysis)           | Scheduled AI analysis, structured output, model fallback, error handling                     | **Team project** · AI-generated weekly HTML reports                           |
+| 4 | Order Tracking Workflow      | Order Tracking Workflow                                | [order-tracking-workflow](order-tracking-workflow)                     | Webhook security (HMAC), Apps Script integration, transactional email                        | HMAC-verified webhook · DEPI project                                          |
+| 5 | AI Recruitment Assistant     | AI-Driven HR Recruitment & Candidate Evaluation System | [automated-HR-recruitment-assistant](automated-HR-recruitment-assistant) | LLM classification, human-in-the-loop via Telegram                                         | Human-in-the-loop approvals via Telegram                                      |
+| 6 | Students Booking System      | Student Booking Automation System                      | [students-booking-system](students-booking-system)                     | Sheet-driven registration logic, capacity limits, waiting list                               | Production deployment: 500+ registrations processed; delivered within 30 days |
+| 7 | Alexa Assistant V2           | Executive AI Assistant                                 | [alexa-assistant-v2](alexa-assistant-v2)                               | Tool-calling agent (Gmail, Calendar, SerpApi, Airtable)                                      | 17 integrated tools                                                           |
+| 8 | Supabase RAG AI Agent        | RAG Knowledge Base & AI Chatbot                        | [supabase-rag-ai-agent](supabase-rag-ai-agent)                         | RAG with a Supabase vector store, Drive-triggered ingestion                                  | Vector retrieval pipeline                                                     |
+| 9 | Multi-Agent Patterns         | Marketing Intelligence Multi-Agent System              | [multi-agent-patterns](multi-agent-patterns)                           | Supervisor agent with research and analyst sub-agents                                        | Multi-agent orchestration                                                     |
+| 10 | Intelligent Invoice Processing | Invoice Processing & Human-in-the-Loop Validation | [invoice-processing-system](invoice-processing-system) | Gemini extraction, JavaScript validation, human approval | DEPI training project · 10 offline checks |
+| 11 | Students Booking System V2 | Reliability engineering | [students-booking-system-v2](students-booking-system-v2) | `event_id`, ledger and lock-based duplicate protection in Apps Script | Development and demo version (not the client delivery) · 27 offline checks |
+| 12 | Certificate Automation System | Hybrid V2 | [certificate-automation-system](certificate-automation-system) | PDF certificate issuing with states `pending → sending → issued / delivery_unknown` | Prototype · 32 offline checks |
 
 ## Engineering Concepts
 
-- **AI that cannot be trusted blindly:** the model explains, code verifies. Evidence is checked against the tool trace, malformed output is replaced by a deterministic fallback (ASTROHEALTH).
-- **Human in the loop:** AI classifies, a person approves (recruitment assistant, ASTROHEALTH incident review).
-- **Webhook security:** signature verification on the raw body before any processing (order tracking); header-authenticated REST between services (ASTROHEALTH).
-- **Idempotency and typed errors:** deterministic request keys so retries are safe, and distinct responses for invalid input, conflicts and unavailable dependencies (ASTROHEALTH).
-- **Grounded AI:** retrieval-first prompts, "Not specified" for missing data, anti-fabrication instructions (RAG, HSE, multi-agent).
-- **Structured output:** JSON schemas and strict output formats so downstream nodes stay predictable.
+- **AI that cannot be trusted blindly:** the model explains, code verifies. Evidence is checked against the tool trace and malformed output is replaced by a deterministic fallback (ASTROHEALTH); generated SQL is validated by an allow-list guard in a credential-isolated workflow, and AI numbers/citations are checked against source rows/chunks (NEXORA).
+- **Human in the loop:** AI classifies, a person approves (recruitment assistant, ASTROHEALTH incident review, NEXORA escalation).
+- **Webhook security:** signature verification on the raw body before any processing (order tracking); constant-time shared secret validation (`NEXORA`); header-authenticated REST between services (ASTROHEALTH).
+- **Idempotency and typed errors:** deterministic request keys so retries are safe, and distinct responses for invalid input, conflicts and unavailable dependencies (ASTROHEALTH, NEXORA).
+- **Grounded AI:** retrieval-first prompts, "Not specified" for missing data, anti-fabrication instructions (NEXORA, RAG, HSE, multi-agent).
+- **Structured output:** JSON schemas and strict output formats with bounded corrective retries so downstream nodes stay predictable.
 - **Agent design:** tool-calling agents, supervisor and sub-agent separation of duties, bounded iterations.
-- **Resilience:** retries, fallback models, heartbeat emails and error-alert paths.
-- **Data hygiene:** sanitising inputs, escaping HTML, treating user content as untrusted in prompts.
+- **Resilience:** retries, fallback models, heartbeat emails, non-blocking memory fallbacks and centralized error/threshold alerting (`WF-8`).
+- **Data hygiene:** sanitising inputs, escaping HTML, masking PII in audit logs, treating user content as untrusted in prompts.
 
 ## Technology Stack
 
-n8n · Google Gemini · OpenRouter · Supabase (vector store) · Telegram Bot API · Gmail · Google Sheets · Google Drive · Google Calendar · Google Apps Script · Microsoft Outlook · Airtable · SerpApi · WooCommerce webhooks · REST APIs · JavaScript
+n8n · Google Gemini · Groq · OpenRouter · Supabase (`pgvector` & PostgreSQL) · Telegram Bot API · Gmail · Google Sheets · Google Drive · Google Calendar · Google Apps Script · Microsoft Outlook · Airtable · SerpApi · WooCommerce webhooks · REST APIs · JavaScript
 
 ## Repository Structure
 
@@ -183,6 +211,10 @@ n8n · Google Gemini · OpenRouter · Supabase (vector store) · Telegram Bot AP
 ├── PROJECTS_INDEX.md
 ├── README.ar.md                        # Arabic summary
 ├── scripts/validate-repo.js            # repository checks
+├── nexora-talk-to-your-data-analyst/   # flagship team project (8 workflows)
+│   ├── workflows/                      # eight importable n8n exports (WF-1..WF-8)
+│   ├── tests/                          # offline SQL Guard & workflow retry/memory tests
+│   └── assets/                         # web app screenshots and n8n workflow canvases
 ├── astrohealth-nasa-space-apps/        # flagship team project (5 workflows)
 │   ├── workflows/                      # five importable n8n exports
 │   ├── tests/                          # offline logic tests for the exports
@@ -209,6 +241,7 @@ All tests are offline logic tests that run the real Code-node source or engine l
 | Command | Checks |
 |---|---|
 | `node scripts/validate-repo.js` | JSON exports, links, secrets scan |
+| `node nexora-talk-to-your-data-analyst/tests/run-nexora-tests.js` | 38 (NEXORA: 21 SQL Guard + 17 retry/memory/wiring checks) |
 | `node astrohealth-nasa-space-apps/tests/run-code-node-tests.js` | 64 (ASTROHEALTH, five workflows) |
 | `node certificate-automation-system/tests/run-code-node-tests.js` | 32 |
 | `node invoice-processing-system/tests/run-code-node-tests.js` | 10 |
@@ -217,9 +250,9 @@ All tests are offline logic tests that run the real Code-node source or engine l
 ## Setup and Usage
 
 1. Open a project folder and read its README (overview, architecture, limitations).
-2. In n8n, choose **Import from File** and select the project's `workflow.json` (for ASTROHEALTH, the five files in `workflows/`; for multi-agent patterns, `multi-agent-system/workflow.json`).
+2. In n8n, choose **Import from File** and select the project's `workflow.json` (for NEXORA and ASTROHEALTH, the files in `workflows/` in the documented import order; for multi-agent patterns, `multi-agent-system/workflow.json`).
 3. Create the credentials named in the project README. **No secrets are included in this repository.**
-4. Replace placeholder values (`YOUR_...`, `REPLACE_WITH_YOUR_CREDENTIAL`, `example.com` addresses, the default backend URL in ASTROHEALTH) with your own.
+4. Replace placeholder values (`YOUR_...`, `REPLACE_WITH_...`, `example.com` addresses, the default backend URL in ASTROHEALTH) with your own.
 5. Run a manual or test execution before activating.
 
 These workflows are exported examples, not packaged products. Each README lists known limitations and the project's status; review them before any real use.
